@@ -1,0 +1,5 @@
+The first deficiency that exists in the given code is that it does not follow the single responsibility principle. In the ReservationProcessor file, the ReservationProcessor class and processReservation() handle multiple separate responsibilities in one place. They include pricing/discount calculations, record persistence, and confirmation notifications. This bundling of multiple jobs in a single place makes it difficult to make updates or changes in the future because it requires the modification of each of these responsibilities within the one class or function. 
+
+The original code also lack encapsulation. All of the six attributes in ReservationProcessor are set as public. This exposes the raw state of the attributes to external callers, which opens the program to being overwritten aimlessly.
+
+Lastly, the given code adheres to tight coupling to I/O mechanisms. In processReservations(), the workflow initiates new FileWriter("reservations.txt", true) and writes directly to standard output. This prevents the swapping of implementations or abstractions cleanly. 
